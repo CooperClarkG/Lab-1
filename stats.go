@@ -1,12 +1,3 @@
-// Lab 1: The Multi-Paradigm Tour - Go implementation.
-//
-// Compile: go build -o stats_go stats.go
-// Run:     ./stats_go 4 8 15 16 23 42
-//
-// Complete the TODO section. See the assignment,
-// Part B, for the full shared contract (all three language versions
-// must match it exactly, including the tie-breaking mode rule).
-
 package main
 
 import (
@@ -17,13 +8,23 @@ import (
 )
 
 func computeStats(nums []int) (float64, float64, int) {
-	// TODO: compute mean, median, and mode from nums.
-	// - median: for an even count, average the two middle values of a SORTED copy.
-	// - mode: most frequent value; on a tie, the SMALLEST tied value.
-	// sort.Ints(sortedCopy) and a map[int]int frequency count will help.
-	var mean float64
-	var median float64
-	var mode int
+	values := append([]int(nil), nums...)
+	sort.Ints(values)
+	n := len(values)
+	total := 0
+	mode := values[0]
+	counts := make(map[int]int)
+
+	for _, value := range values {
+		total += value
+		counts[value]++
+		if counts[value] > counts[mode] {
+			mode = value
+		}
+	}
+
+	mean := float64(total) / float64(n)
+	median := (float64(values[(n-1)/2]) + float64(values[n/2])) / 2
 	return mean, median, mode
 }
 
@@ -45,6 +46,4 @@ func main() {
 	fmt.Printf("Mean: %.2f\n", mean)
 	fmt.Printf("Median: %.2f\n", median)
 	fmt.Printf("Mode: %d\n", mode)
-	_ = sort.Ints // keep import used even before TODO is filled in
-	os.Exit(0)
 }

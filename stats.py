@@ -1,19 +1,20 @@
-# Lab 1: The Multi-Paradigm Tour - Python implementation.
-#
-# Run: python stats.py 4 8 15 16 23 42
-# Complete compute_stats() below. See the assignment,
-# Part B, for the full shared contract (all three language versions
-# must match it exactly).
-
 import sys
 
 
 def compute_stats(nums):
-    # Return (mean, median, mode).
-    # - median: for an even count, average the two middle values after sorting.
-    # - mode: the most frequent value; on a tie, the SMALLEST tied value.
-    # TODO
-    raise NotImplementedError
+    values = sorted(nums)
+    n = len(values)
+    mean = sum(values) / n
+    median = (values[(n - 1) // 2] + values[n // 2]) / 2
+
+    counts = {}
+    mode = values[0]
+    for value in values:
+        counts[value] = counts.get(value, 0) + 1
+        if counts[value] > counts[mode]:
+            mode = value
+
+    return mean, median, mode
 
 
 def main():

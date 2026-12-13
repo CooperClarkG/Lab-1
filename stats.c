@@ -1,14 +1,3 @@
-/*
- * Lab 1: The Multi-Paradigm Tour -- C implementation.
- *
- * Compile: gcc -O2 -o stats_c stats.c
- * Run:     ./stats_c 4 8 15 16 23 42
- *
- * Complete the TODO section. See the assignment,
- * Part B, for the full shared contract (all three language versions
- * must match it exactly, including the tie-breaking mode rule).
- */
-
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -32,15 +21,26 @@ int main(int argc, char *argv[]) {
         nums[i] = atoi(argv[i + 1]);
     }
 
-    /* TODO: compute mean, median, and mode from `nums` (length n).
-     * - median: for even n, average the two middle values of the SORTED array.
-     * - mode: most frequent value; on a tie, the SMALLEST tied value.
-     * A sorted copy (via qsort + compare_ints) is useful for the median;
-     * a simple O(n^2) frequency count is fine for mode at this input size.
-     */
-    double mean = 0.0;
-    double median = 0.0;
-    int mode = 0;
+    qsort(nums, n, sizeof(int), compare_ints);
+    long long total = 0;
+    int mode = nums[0];
+    int count = 0;
+    int best = 0;
+
+    for (int i = 0; i < n; i++) {
+        total += nums[i];
+        if (i == 0 || nums[i] != nums[i - 1]) {
+            count = 0;
+        }
+        count++;
+        if (count > best) {
+            best = count;
+            mode = nums[i];
+        }
+    }
+
+    double mean = (double)total / n;
+    double median = ((double)nums[(n - 1) / 2] + nums[n / 2]) / 2;
 
     printf("Mean: %.2f\n", mean);
     printf("Median: %.2f\n", median);
